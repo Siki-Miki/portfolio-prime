@@ -13,6 +13,7 @@ export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -46,10 +47,18 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setSubmitError(null);
     setIsSubmitting(true);
 
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setSubmitError(t('contact.error'));
+      setIsSubmitting(false);
+      return;
+    }
+
     const formDataToSend = new FormData(e.currentTarget);
-    formDataToSend.append("access_key", "134df5bc-6601-41ba-bdc7-3fe480117132");
+    formDataToSend.append("access_key", accessKey);
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -63,11 +72,11 @@ export default function Contact() {
         setIsSubmitted(true);
         setFormData({ name: '', email: '', message: '' });
       } else {
-      alert("Something went wrong. Please try again."); 
+        setSubmitError(t('contact.error'));
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Connection failed. Please check your internet connection.");
+      setSubmitError(t('contact.error'));
     } finally {
       setIsSubmitting(false);
     }
@@ -154,6 +163,12 @@ export default function Contact() {
                   placeholder="Tell me about your project..."
                 />
               </div>
+
+              {submitError && (
+                <p role="alert" className="text-sm text-destructive text-center">
+                  {submitError}
+                </p>
+              )}
 
               <button
                 type="submit"

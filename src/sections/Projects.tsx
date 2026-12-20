@@ -21,7 +21,7 @@ export default function Projects() {
     name: string;
     description: string;
     tags: string[];
-    live: string;
+    live?: string;
   }>;
 
   useEffect(() => {
@@ -60,7 +60,7 @@ export default function Projects() {
       {/* Background decoration */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-0 w-72 h-72 bg-[#1D4ED8]/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-[#1D4ED8]/3 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-[#1D4ED8]/5 rounded-full blur-3xl" />
       </div>
 
       <div className="section-padding max-w-7xl mx-auto relative z-10">
@@ -70,7 +70,9 @@ export default function Projects() {
         <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#1D4ED8] to-transparent mx-auto mb-16" />
 
         <div className="projects-grid grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {projects.map((project, index) => (
+          {projects.map((project, index) => {
+            const image = projectImages[index] ?? projectImages[0];
+            return (
             <div
               key={index}
               className="project-card group relative bg-card rounded-2xl overflow-hidden border border-border hover:border-[#1D4ED8]/40 transition-all duration-500 hover:shadow-xl hover:shadow-[#1D4ED8]/10 hover:-translate-y-1"
@@ -78,21 +80,23 @@ export default function Projects() {
               {/* Image */}
               <div className="relative h-48 sm:h-56 overflow-hidden">
                 <img
-                 src={`${import.meta.env.BASE_URL}${projectImages[index].replace(/^\//, '')}`}
+                  src={`${import.meta.env.BASE_URL}${image.replace(/^\//, '')}`}
                   alt={project.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
 
                 {/* Link icon */}
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="absolute top-4 right-4 p-2 rounded-full bg-background/80 backdrop-blur-sm"
-                  aria-label={t('projects.viewProject')}>
-                  <ExternalLink className="w-4 h-4 text-[#104ED8]" />
-                </a>
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute top-4 right-4 p-2 rounded-full bg-background/80 backdrop-blur-sm"
+                    aria-label={t('projects.viewProject')}>
+                    <ExternalLink className="w-4 h-4 text-[#1D4ED8]" />
+                  </a>
+                )}
               </div>
 
               {/* Content */}
@@ -117,7 +121,8 @@ export default function Projects() {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
