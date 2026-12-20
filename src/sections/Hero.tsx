@@ -11,12 +11,19 @@ export default function Hero() {
   const ctaRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const [typedName, setTypedName] = useState('');
   const fullName = t('hero.name');
   const isRTL = i18n.language === 'ar';
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const [typedName, setTypedName] = useState('');
 
   // Typing effect
   useEffect(() => {
+    // Respect the user's reduced-motion preference: show the full name immediately.
+    if (prefersReducedMotion) return;
+
     let index = 0;
     const interval = setInterval(() => {
       if (index <= fullName.length) {
@@ -31,7 +38,7 @@ export default function Hero() {
       clearInterval(interval);
       setTypedName('');
     };
-  }, [fullName]);
+  }, [fullName, prefersReducedMotion]);
 
   // استدعاء الهوك الخاص بكل أنيميشن الـ Hero (GSAP + Particles)
   useHeroAnimations({
@@ -84,7 +91,7 @@ export default function Hero() {
           ref={titleRef}
           className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight mb-4"
         >
-          <span className="text-foreground">{typedName}</span>
+          <span className="text-foreground">{prefersReducedMotion ? fullName : typedName}</span>
           <span className="inline-block w-[3px] h-[0.8em] bg-[#1D4ED8] ml-2 animate-pulse align-middle" />
         </h1>
 
@@ -116,6 +123,7 @@ export default function Hero() {
               href="https://github.com/SikiMiki"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub"
               className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-[#000] hover:bg-secondary transition-all"
             >
               <Github className="w-5 h-5" />
@@ -124,6 +132,7 @@ export default function Hero() {
               href="https://www.linkedin.com/in/ali-abboud-228578409/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn"
               className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-[#1D4ED8] hover:bg-secondary transition-all"
             >
               <Linkedin className="w-5 h-5" />
@@ -132,6 +141,7 @@ export default function Hero() {
               href="https://x.com/alicoo_abboud"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="X"
               className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-[#000] hover:bg-secondary transition-all"
             >
               <Twitter className="w-5 h-5" />

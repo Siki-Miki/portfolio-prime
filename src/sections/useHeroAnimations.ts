@@ -19,6 +19,9 @@ export function useHeroAnimations({
 
   // 1. GSAP Entrance Animation
   useEffect(() => {
+    // Respect the user's reduced-motion preference: skip entrance animations.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
@@ -63,7 +66,9 @@ export function useHeroAnimations({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationId: number;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let animationId = 0;
 
     const mouse = {
       x: window.innerWidth / 2,
@@ -236,9 +241,12 @@ export function useHeroAnimations({
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      animationId = requestAnimationFrame(animate);
+      if (!prefersReducedMotion) {
+        animationId = requestAnimationFrame(animate);
+      }
     };
 
+    // Draw a single static frame when reduced motion is requested.
     animate();
 
     return () => {

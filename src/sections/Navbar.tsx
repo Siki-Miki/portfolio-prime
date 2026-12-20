@@ -17,14 +17,10 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
- const changeLang = (lang: string) => {
-  i18n.changeLanguage(lang);
-};
-useEffect(() => {
-  const currentLang = i18n.language;
-  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-  document.documentElement.lang = currentLang;
-}, [i18n.language]);
+  const changeLang = (lang: string) => {
+    localStorage.setItem('lang', lang);
+    i18n.changeLanguage(lang);
+  };
 
   const navLinks = [
     { key: 'about', href: '#about' },
@@ -74,7 +70,7 @@ useEffect(() => {
           <div className="flex items-center gap-3">
             {/* Language Switcher */}
             <div className="hidden sm:flex items-center gap-1 bg-secondary/50 rounded-full p-1">
-              {(['en', 'ar', 'ru', 'jp'] as const).map((lang) => (
+              {(['en', 'ar', 'ru', 'ja'] as const).map((lang) => (
                 <button
                   key={lang}
                   onClick={() => changeLang(lang)}
@@ -129,7 +125,7 @@ useEffect(() => {
             ))}
             {/* Mobile Language */}
             <div className="flex items-center gap-2 mt-2">
-              {(['en', 'ar', 'ru', 'jp'] as const).map((lang) => (
+              {(['en', 'ar', 'ru', 'ja'] as const).map((lang) => (
                 <button
                   key={lang}
                   onClick={() => changeLang(lang)}

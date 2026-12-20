@@ -200,6 +200,7 @@ export default function Contact() {
                 href="https://github.com/SikiMiki"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitHub"
                 className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-[#000] hover:bg-secondary transition-all"
               >
                 <Github className="w-5 h-5" />
@@ -208,6 +209,7 @@ export default function Contact() {
                 href="https://www.linkedin.com/in/ali-abboud-228578409/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn"
                 className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-[#1D4ED8] hover:bg-secondary transition-all"
               >
                 <Linkedin className="w-5 h-5" />
@@ -216,6 +218,7 @@ export default function Contact() {
                 href="https://x.com/alicoo_abboud"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="X"
                 className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-[#000] hover:bg-secondary transition-all"
               >
                 <Twitter className="w-5 h-5" />
