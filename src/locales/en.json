@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "about": "About",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "name": "Ali",
+    "title": "Front-End Developer",
+    "description": "I craft robust web interfaces with meticulous attention to detail. Passionate about building performant, accessible, and beautiful web applications.",
+    "cta": "View My Work",
+    "scroll": "Scroll Down"
+  },
+  "about": {
+    "heading": "The Engineer Behind the Code",
+    "bio1": "I'm a Front-End developer passionate about turning complex ideas into seamless, interactive digital experiences. My approach blends technical precision with creative problem-solving to build unique user experiences.",
+    "bio2": "I focus on building modern, performant, and scalable web applications. I pay close attention to every detail in the codebase to ensure fluid interactions, high performance, and robust architecture.",
+    "stats": {
+      "years": "Years Experience",
+      "projects": "Completed Projects",
+      "stars": "Hours of Coding"
+    },
+    "timeline": {
+      "title1": "Started Coding",
+      "desc1": "First line of HTML written, sparking a lifelong passion for programming.",
+      "title2": "Education & Personal Projects",
+      "desc2": "Mechanical Engineering background, applied to solving complex problems through clean, efficient, and logical code.",
+      "title3": "Where Code Logic Meets Digital Creativity.",
+      "desc3": "As a Front-End developer, I refine every detail of the interface to ensure seamless interactions and blazing-fast performance. My approach relies on analytical problem-solving and crafting flexible web solutions aligned with the latest technologies.",
+      "title4": "Modern Front-End Dev",
+      "desc4": "Crafting fast, responsive, and seamless web applications using modern front-end tech to deliver top-tier user experiences."
+    }
+  },
+  "projects": {
+    "heading": "Selected Works",
+    "viewProject": "View Project",
+    "projects": [
+      {
+        "name": "Super Car Platform",
+        "description": "High-performance automotive platform focusing on ultimate speed, clean architecture, and framework-free performance with smooth UX.",
+        "tags": ["Vanilla JavaScript", "Semantic HTML5", "Custom CSS3 Architecture"],
+        "live": "https://siki-miki.github.io/Supercars-Showcase/"
+      },
+      {
+        "name": "FAISAL LABS",
+        "description": "An advanced web platform showcasing cutting-edge architectural solutions in Cybersecurity and Artificial Intelligence. Featuring an interactive 3D interface, it blends high performance with a modern futuristic design to deliver an exceptional user experience.",
+        "tags": ["React", "Tailwind CSS", "Three.js", "i18next"],
+        "live": "https://siki-miki.github.io/FAISAL-LABS/"
+      },
+      {
+        "name": "A-BURGER",
+        "description": "An interactive scroll-driven landing page for a gourmet burger brand. Built with GSAP and HTML5 Canvas to deliver smooth frame-by-frame animations, high-DPI rendering, and dynamic dark/light mode.",
+        "tags": ["HTML5", "CSS3", "JavaScript", "GSAP ScrollTrigger", "HTML5 Canvas"],
+        "live": "https://siki-miki.github.io/A-BURGER/"
+      },
+      {
+        "name": "Coming Soon",
+        "description": "A new project is currently in development...",
+        "tags": []
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Let's Build Together",
+    "description": "Have a project in mind? Let's discuss how we can turn your ideas into reality.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent successfully!",
+    "social": "Or find me on"
+  },
+  "footer": {
+    "copyright": "All rights reserved.",
+    "built": "Built by Ali"
+  },
+  "lang": {
+    "en": "EN",
+    "ar": "AR",
+    "ru": "RU",
+    "jp": "JP"
+  }
+}
