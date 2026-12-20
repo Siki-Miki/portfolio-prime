@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 import gsap from 'gsap';
 
 interface UseHeroAnimationsProps {
-  sectionRef: React.RefObject<HTMLElement>;
-  titleRef: React.RefObject<HTMLHeadingElement>;
-  subtitleRef: React.RefObject<HTMLParagraphElement>;
-  ctaRef: React.RefObject<HTMLDivElement>;
-  canvasRef: React.RefObject<HTMLCanvasElement>;
+  sectionRef: React.RefObject<HTMLElement | null>;
+  titleRef: React.RefObject<HTMLHeadingElement | null>;
+  subtitleRef: React.RefObject<HTMLParagraphElement | null>;
+  ctaRef: React.RefObject<HTMLDivElement | null>;
+  canvasRef: React.RefObject<HTMLCanvasElement | null>;
 }
 
 export function useHeroAnimations({
@@ -161,11 +161,11 @@ export function useHeroAnimations({
         const scaledY = p.y * sphereRadius;
         const scaledZ = p.z * sphereRadius;
 
-        let x1 = scaledX * cosY - scaledZ * sinY;
-        let z1 = scaledX * sinY + scaledZ * cosY;
+        const x1 = scaledX * cosY - scaledZ * sinY;
+        const z1 = scaledX * sinY + scaledZ * cosY;
 
-        let y2 = scaledY * cosX - z1 * sinX;
-        let z2 = scaledY * sinX + z1 * cosX;
+        const y2 = scaledY * cosX - z1 * sinX;
+        const z2 = scaledY * sinX + z1 * cosX;
 
         const scale = fov / (fov + z2 + sphereRadius);
         const px = centerX + x1 * scale;
