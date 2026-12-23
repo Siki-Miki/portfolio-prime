@@ -81,6 +81,18 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+  .hero-gradient-text {
+    background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 50%, #2563EB 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .dark .hero-gradient-text {
+    background: linear-gradient(135deg, #93C5FD 0%, #60A5FA 50%, #3B82F6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
   .section-padding {
     @apply px-4  sm:px-6 lg:px-8 xl:px-16 2xl:px-24;
   }

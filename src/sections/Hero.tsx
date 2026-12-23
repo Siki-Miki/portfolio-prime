@@ -64,6 +64,7 @@ export default function Hero() {
         ref={canvasRef}
         className="absolute inset-0 pointer-events-none"
         style={{ zIndex: 1 }}
+        aria-hidden="true"
       />
 
       {/* Background gradient */}
@@ -97,7 +98,7 @@ export default function Hero() {
 
         <p
           ref={subtitleRef}
-          className="text-xl sm:text-2xl md:text-3xl text-gradient font-semibold mb-8"
+          className="text-xl sm:text-2xl md:text-3xl hero-gradient-text font-semibold mb-8"
         >
           {t('hero.title')}
         </p>
