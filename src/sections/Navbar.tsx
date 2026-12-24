@@ -47,7 +47,7 @@ export default function Navbar() {
           {/* Logo */}
           <a
             href="#"
-            className="text-xl lg:text-2xl font-bold tracking-tight text-foreground hover:text-[#1D4ED8] transition-colors"
+            className="inline-flex min-h-10 items-center text-xl lg:text-2xl font-bold tracking-tight text-foreground hover:text-brand transition-colors"
           >
             &lt;Dev/&gt;
           </a>
@@ -58,10 +58,10 @@ export default function Navbar() {
               <button
                 key={link.key}
                 onClick={() => handleNavClick(link.href)}
-                className="text-sm font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors relative group"
+                className="min-h-10 inline-flex items-center text-sm font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors relative group"
               >
                 {t(`nav.${link.key}`)}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#1D4ED8] transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1 start-0 w-0 h-0.5 bg-brand transition-all duration-300 group-hover:w-full" />
               </button>
             ))}
           </div>
@@ -74,9 +74,9 @@ export default function Navbar() {
                 <button
                   key={lang}
                   onClick={() => changeLang(lang)}
-                  className={`px-2.5 py-1 text-xs font-semibold rounded-full transition-all ${
+                  className={`min-h-10 min-w-10 inline-flex items-center justify-center px-2 text-xs font-semibold rounded-full transition-all ${
                     currentLang === lang
-                      ? 'bg-[#1D4ED8] text-white'
+                      ? 'bg-brand-solid text-white'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
@@ -88,7 +88,7 @@ export default function Navbar() {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-full bg-secondary/50 text-foreground hover:bg-secondary transition-colors"
+              className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-secondary/50 text-foreground hover:bg-secondary transition-colors"
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -97,8 +97,10 @@ export default function Navbar() {
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 rounded-full bg-secondary/50 text-foreground hover:bg-secondary transition-colors"
+              className="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-full bg-secondary/50 text-foreground hover:bg-secondary transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -108,8 +110,11 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <div
+        id="mobile-menu"
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
         className={`md:hidden overflow-hidden transition-all duration-300 ${
-          mobileOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
+          mobileOpen ? 'visible max-h-80 opacity-100' : 'invisible max-h-0 opacity-0'
         }`}
       >
         <div className="section-padding pb-6 bg-background/95 backdrop-blur-xl border-b border-border/50">
@@ -118,7 +123,7 @@ export default function Navbar() {
               <button
                 key={link.key}
                 onClick={() => handleNavClick(link.href)}
-                className="text-sm font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors text-left"
+                className="min-h-10 w-full flex items-center py-2 text-start text-sm font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
               >
                 {t(`nav.${link.key}`)}
               </button>
@@ -129,9 +134,9 @@ export default function Navbar() {
                 <button
                   key={lang}
                   onClick={() => changeLang(lang)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-full transition-all ${
+                  className={`min-h-10 min-w-10 inline-flex items-center justify-center px-3 text-xs font-semibold rounded-full transition-all ${
                     currentLang === lang
-                      ? 'bg-[#1D4ED8] text-white'
+                      ? 'bg-brand-solid text-white'
                       : 'bg-secondary text-muted-foreground hover:text-foreground'
                   }`}
                 >
