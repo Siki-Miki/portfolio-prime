@@ -6,7 +6,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative py-8 border-t border-border/30">
+    <footer className="relative py-8 border-t border-border/60">
       <div className="section-padding max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
@@ -14,7 +14,7 @@ export default function Footer() {
           </p>
 
           <p className="text-sm text-muted-foreground flex items-center gap-1">
-            {t('footer.built')} <Heart className="w-3 h-3 text-[#1D4ED8] fill-[#1D4ED8]" />
+            {t('footer.built')} <Heart className="w-3 h-3 text-brand fill-brand" />
           </p>
         </div>
       </div>
