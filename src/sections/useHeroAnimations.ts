@@ -261,6 +261,7 @@ export function useHeroAnimations({
     let inView = true;
     let hasValidSize = false;
     let anchorsInitialized = false;
+    let hasPointerInteracted = false;
 
     let viewWidth = 0;
     let viewHeight = 0;
@@ -415,7 +416,7 @@ export function useHeroAnimations({
       const width = viewWidth;
       const height = viewHeight;
       const dtScale = dtMs / FRAME_MS;
-      const showCursor = finePointer && !reducedMotion;
+      const showCursor = finePointer && !reducedMotion && hasPointerInteracted;
       const count = particleCount;
       const palette = activePalette;
       const lineMaxAlpha = palette.lineMaxAlpha;
@@ -838,8 +839,17 @@ export function useHeroAnimations({
       if (!hasValidSize) return;
       // Uses the cached rect (refreshed on resize/scroll) to keep pointer
       // events off the layout-read hot path.
-      mouse.targetX = clamp(event.clientX - canvasLeft, 0, viewWidth);
-      mouse.targetY = clamp(event.clientY - canvasTop, 0, viewHeight);
+      const nextX = clamp(event.clientX - canvasLeft, 0, viewWidth);
+      const nextY = clamp(event.clientY - canvasTop, 0, viewHeight);
+      mouse.targetX = nextX;
+      mouse.targetY = nextY;
+      if (!hasPointerInteracted) {
+        hasPointerInteracted = true;
+        mouse.x = nextX;
+        mouse.y = nextY;
+        cursorRing.x = nextX;
+        cursorRing.y = nextY;
+      }
     };
 
     const handleScroll = () => {
