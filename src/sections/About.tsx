@@ -35,9 +35,11 @@ function RollingNumber({ target, suffix = '' }: { target: number; suffix?: strin
   }, [target]);
 
   return (
-    <div ref={ref} className="font-mono text-4xl sm:text-5xl font-bold text-[#1D4ED8]">
-      {display}
-      {suffix}
+    <div ref={ref} className="font-mono text-3xl sm:text-4xl lg:text-5xl font-bold text-brand">
+      <span dir="ltr" className="inline-block">
+        {display}
+        {suffix}
+      </span>
     </div>
   );
 }
@@ -135,15 +137,16 @@ export default function About() {
       className="relative py-24 sm:py-32 lg:py-40 overflow-hidden"
     >
       {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#1D4ED8]/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 end-0 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-brand/10 blur-3xl pointer-events-none" />
 
       <div className="section-padding max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
           {/* Left Content */}
           <div className={`lg:col-span-3 ${isRTL ? 'lg:order-2' : ''}`}>
-            <h2 className="about-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-8 leading-tight">
+            <h2 className="about-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 leading-tight">
               {t('about.heading')}
             </h2>
+            <div className="h-1 w-24 rounded-full bg-gradient-to-r from-transparent via-brand to-transparent ms-0 mb-8" />
 
             <div className="space-y-6 mb-12">
               <p className="about-bio text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -155,16 +158,16 @@ export default function About() {
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 sm:gap-6">
-              <div className="about-stat p-4 sm:p-6 rounded-2xl bg-card border border-border hover:border-[#1D4ED8]/30 transition-colors">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-3 gap-3 sm:gap-6">
+              <div className="about-stat p-4 sm:p-6 rounded-2xl bg-card border border-border hover:border-brand/30 transition-colors">
                 <RollingNumber target={1} suffix="+" />
                 <p className="text-xs sm:text-sm text-muted-foreground mt-2">{t('about.stats.years')}</p>
               </div>
-              <div className="about-stat p-4 sm:p-6 rounded-2xl bg-card border border-border hover:border-[#1D4ED8]/30 transition-colors">
+              <div className="about-stat p-4 sm:p-6 rounded-2xl bg-card border border-border hover:border-brand/30 transition-colors">
                 <RollingNumber target={5} />
                 <p className="text-xs sm:text-sm text-muted-foreground mt-2">{t('about.stats.projects')}</p>
               </div>
-              <div className="about-stat p-4 sm:p-6 rounded-2xl bg-card border border-border hover:border-[#1D4ED8]/30 transition-colors">
+              <div className="about-stat p-4 sm:p-6 rounded-2xl bg-card border border-border hover:border-brand/30 transition-colors">
                 <RollingNumber target={1000} suffix="+" />
                 <p className="text-xs sm:text-sm text-muted-foreground mt-2">{t('about.stats.stars')}</p>
               </div>
@@ -175,28 +178,22 @@ export default function About() {
           <div className={`lg:col-span-2 timeline-container relative ${isRTL ? 'lg:order-1' : ''}`}>
             {/* Central line */}
             <div
-              className={`timeline-line absolute top-0 bottom-0 w-px bg-gradient-to-b from-[#1D4ED8] via-[#1D4ED8]/50 to-transparent origin-top ${
-                isRTL ? 'right-4' : 'left-4'
-              }`}
+              className="timeline-line absolute top-0 bottom-0 w-px bg-gradient-to-b from-brand via-brand/50 to-transparent origin-top start-4"
             />
 
             <div className="space-y-10">
               {timelineData.map((item, index) => (
                 <div
                   key={index}
-                  className={`timeline-item relative flex items-start gap-6 ${isRTL ? 'flex-row-reverse pr-12' : 'pl-12'}`}
+                  className={`timeline-item relative flex items-start gap-6 ps-12 ${isRTL ? 'flex-row-reverse' : ''}`}
                 >
                   {/* Node */}
-                  <div
-                    className={`absolute top-0 w-8 h-8 rounded-full bg-background border-2 border-[#1D4ED8] flex items-center justify-center shadow-lg shadow-[#1D4ED8]/20 ${
-                      isRTL ? 'right-0' : 'left-0'
-                    }`}
-                  >
-                    <item.icon className="w-4 h-4 text-[#1D4ED8]" />
+                  <div className="absolute top-0 start-0 w-8 h-8 rounded-full bg-background border-2 border-brand flex items-center justify-center shadow-lg shadow-brand/20">
+                    <item.icon className="w-4 h-4 text-brand" />
                   </div>
 
                   {/* Content */}
-                  <div className={`flex-1 pt-1 ${isRTL ? 'text-right' : ''}`}>
+                  <div className="flex-1 pt-1 text-start">
                     <h3 className="text-lg font-semibold text-foreground mb-1">
                       {t(item.titleKey)}
                     </h3>
