@@ -82,7 +82,7 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 text-center section-padding max-w-5xl mx-auto">
-        <div className="mb-6 [@media(max-height:600px)]:mb-2">
+        <div className="mb-6 [@media(max-height:600px)]:mb-1">
           <span className="inline-block px-4 py-2 rounded-full bg-brand/10 border border-brand/20 text-brand text-sm font-mono">
             {t('hero.greeting')}
           </span>
@@ -90,7 +90,9 @@ export default function Hero() {
 
         <h1
           ref={titleRef}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight mb-4 [@media(max-height:600px)]:mb-1"
+          className={`text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight mb-4 [@media(max-height:600px)]:mb-2 ${
+            isRTL ? 'leading-[1.3] sm:leading-[1.3] md:leading-[1.3] lg:leading-[1.3] xl:leading-[1.3]' : ''
+          }`}
         >
           <span className="text-foreground">{prefersReducedMotion ? fullName : typedName}</span>
           <span className="inline-block w-[3px] h-[0.8em] bg-brand ms-2 animate-pulse align-middle" aria-hidden="true" />
@@ -98,13 +100,13 @@ export default function Hero() {
 
         <p
           ref={subtitleRef}
-          className="text-xl sm:text-2xl md:text-3xl hero-gradient-text font-semibold mb-8 [@media(max-height:600px)]:mb-2"
+          className="text-xl sm:text-2xl md:text-3xl hero-gradient-text font-semibold mb-8 [@media(max-height:600px)]:mb-1"
         >
           {t('hero.title')}
         </p>
 
         <p
-          className={`text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 [@media(max-height:600px)]:mb-3 leading-relaxed ${
+          className={`text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 [@media(max-height:600px)]:mb-1 leading-relaxed ${
             isRTL ? 'text-center' : 'text-start sm:text-center'
           }`}
         >
