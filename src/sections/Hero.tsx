@@ -57,7 +57,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-28"
+      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-28 [@media(max-height:600px)]:pt-[4.5rem] [@media(max-height:600px)]:pb-0"
     >
       {/* Particle Canvas */}
       <canvas
@@ -82,7 +82,7 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 text-center section-padding max-w-5xl mx-auto">
-        <div className="mb-6">
+        <div className="mb-6 [@media(max-height:600px)]:mb-2">
           <span className="inline-block px-4 py-2 rounded-full bg-brand/10 border border-brand/20 text-brand text-sm font-mono">
             {t('hero.greeting')}
           </span>
@@ -90,7 +90,7 @@ export default function Hero() {
 
         <h1
           ref={titleRef}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight mb-4"
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight mb-4 [@media(max-height:600px)]:mb-1"
         >
           <span className="text-foreground">{prefersReducedMotion ? fullName : typedName}</span>
           <span className="inline-block w-[3px] h-[0.8em] bg-brand ms-2 animate-pulse align-middle" aria-hidden="true" />
@@ -98,13 +98,13 @@ export default function Hero() {
 
         <p
           ref={subtitleRef}
-          className="text-xl sm:text-2xl md:text-3xl hero-gradient-text font-semibold mb-8"
+          className="text-xl sm:text-2xl md:text-3xl hero-gradient-text font-semibold mb-8 [@media(max-height:600px)]:mb-2"
         >
           {t('hero.title')}
         </p>
 
         <p
-          className={`text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed ${
+          className={`text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 [@media(max-height:600px)]:mb-3 leading-relaxed ${
             isRTL ? 'text-center' : 'text-start sm:text-center'
           }`}
         >
@@ -154,7 +154,7 @@ export default function Hero() {
       {/* Scroll indicator */}
       <button
         onClick={handleScrollDown}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 p-2 text-muted-foreground hover:text-brand transition-colors group [@media(max-height:560px)]:hidden"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 p-2 text-muted-foreground hover:text-brand transition-colors group [@media(max-height:600px)]:hidden"
       >
         <span className="text-xs uppercase tracking-widest">{t('hero.scroll')}</span>
         <ArrowDown className="w-4 h-4 animate-bounce" />
