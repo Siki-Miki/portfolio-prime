@@ -72,16 +72,14 @@ export default function Navbar() {
   };
 
   return (
-    <nav
-      ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-black/5'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="w-full section-padding">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+    <nav ref={navRef} className="fixed top-0 left-0 right-0 z-50">
+      {/* Header */}
+      <div className="section-padding pt-2 sm:pt-3">
+        <div
+          className={`liquid-glass mx-auto flex h-16 w-full max-w-6xl items-center justify-between rounded-full px-3 transition-shadow duration-300 sm:px-4 lg:h-[72px] lg:px-6 ${
+            scrolled ? 'liquid-glass-elevated' : ''
+          }`}
+        >
           {/* Logo */}
           <a
             href="#"
@@ -96,7 +94,7 @@ export default function Navbar() {
               <button
                 key={link.key}
                 onClick={() => handleNavClick(link.href)}
-                className="min-h-10 inline-flex items-center text-sm font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors relative group"
+                className="min-h-10 inline-flex items-center text-sm font-medium uppercase tracking-wider text-foreground/75 hover:text-foreground transition-colors relative group"
               >
                 {t(`nav.${link.key}`)}
                 <span className="absolute -bottom-1 start-0 w-0 h-0.5 bg-brand transition-all duration-300 group-hover:w-full" />
@@ -107,15 +105,15 @@ export default function Navbar() {
           {/* Right Controls */}
           <div className="flex items-center gap-3">
             {/* Language Switcher */}
-            <div className="hidden sm:flex items-center gap-1 bg-secondary/50 rounded-full p-1">
+            <div className="liquid-glass-pill hidden sm:flex items-center gap-1 rounded-full p-1">
               {(['en', 'ar', 'ru', 'ja'] as const).map((lang) => (
                 <button
                   key={lang}
                   onClick={() => changeLang(lang)}
-                  className={`min-h-10 min-w-10 inline-flex items-center justify-center px-2 text-xs font-semibold rounded-full transition-all ${
+                  className={`min-h-11 min-w-11 inline-flex items-center justify-center px-2 text-xs font-semibold rounded-full transition-all ${
                     currentLang === lang
                       ? 'bg-brand-solid text-white'
-                      : 'text-muted-foreground hover:text-foreground'
+                      : 'text-foreground/75 hover:bg-foreground/5 hover:text-foreground dark:hover:bg-white/10'
                   }`}
                 >
                   {t(`lang.${lang}`)}
@@ -126,26 +124,35 @@ export default function Navbar() {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-secondary/50 text-foreground hover:bg-secondary transition-colors"
+              className="liquid-glass-control w-11 h-11 inline-flex items-center justify-center rounded-full text-foreground"
               aria-label={t('a11y.toggleTheme')}
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {theme === 'dark' ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
             </button>
 
             {/* Mobile Menu Toggle */}
             <button
               ref={menuButtonRef}
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-full bg-secondary/50 text-foreground hover:bg-secondary transition-colors"
+              className="liquid-glass-control md:hidden w-11 h-11 inline-flex items-center justify-center rounded-full text-foreground"
               aria-label={t('a11y.toggleMenu')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
             >
-              {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileOpen ? <X className="w-[18px] h-[18px]" /> : <Menu className="w-[18px] h-[18px]" />}
             </button>
           </div>
         </div>
       </div>
+
+      {/* Mobile Menu Scrim */}
+      {mobileOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileOpen(false)}
+          className="liquid-scrim md:hidden fixed inset-0 -z-10"
+        />
+      )}
 
       {/* Mobile Menu */}
       <div
@@ -153,35 +160,39 @@ export default function Navbar() {
         aria-hidden={!mobileOpen}
         inert={!mobileOpen}
         className={`md:hidden overflow-hidden transition-all duration-300 ${
-          mobileOpen ? 'visible max-h-80 opacity-100' : 'invisible max-h-0 opacity-0'
+          mobileOpen ? 'visible max-h-80' : 'invisible max-h-0'
         }`}
       >
-        <div className="section-padding pb-6 bg-background/95 backdrop-blur-xl border-b border-border/50">
-          <div className="flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <button
-                key={link.key}
-                onClick={() => handleNavClick(link.href)}
-                className="min-h-10 w-full flex items-center py-2 text-start text-sm font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {t(`nav.${link.key}`)}
-              </button>
-            ))}
-            {/* Mobile Language */}
-            <div className="flex items-center gap-2 mt-2">
-              {(['en', 'ar', 'ru', 'ja'] as const).map((lang) => (
+        <div className="section-padding pt-2 pb-4">
+          <div className="liquid-glass mx-auto w-full max-w-6xl rounded-[28px] p-2.5">
+            <div className="flex flex-col gap-1">
+              {navLinks.map((link) => (
                 <button
-                  key={lang}
-                  onClick={() => changeLang(lang)}
-                  className={`min-h-10 min-w-10 inline-flex items-center justify-center px-3 text-xs font-semibold rounded-full transition-all ${
-                    currentLang === lang
-                      ? 'bg-brand-solid text-white'
-                      : 'bg-secondary text-muted-foreground hover:text-foreground'
-                  }`}
+                  key={link.key}
+                  onClick={() => handleNavClick(link.href)}
+                  className="min-h-12 w-full flex items-center rounded-2xl px-4 py-2.5 text-start text-sm font-semibold uppercase tracking-wider text-foreground transition-colors hover:bg-foreground/[0.06] active:bg-foreground/10"
                 >
-                  {t(`lang.${lang}`)}
+                  {t(`nav.${link.key}`)}
                 </button>
               ))}
+              {/* Mobile Language */}
+              <div className="mt-2 border-t border-foreground/10 pt-3 dark:border-white/10">
+                <div className="liquid-glass-track flex items-center gap-1 rounded-full p-1">
+                  {(['en', 'ar', 'ru', 'ja'] as const).map((lang) => (
+                    <button
+                      key={lang}
+                      onClick={() => changeLang(lang)}
+                      className={`min-h-11 flex-1 inline-flex items-center justify-center px-3 text-xs font-semibold rounded-full transition-all ${
+                        currentLang === lang
+                          ? 'bg-brand-solid text-white'
+                          : 'text-foreground/75 hover:bg-background/50 hover:text-foreground dark:hover:bg-white/10'
+                      }`}
+                    >
+                      {t(`lang.${lang}`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
