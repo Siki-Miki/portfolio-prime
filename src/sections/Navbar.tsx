@@ -89,7 +89,7 @@ export default function Navbar() {
             <button
               onClick={toggleTheme}
               className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-secondary/50 text-foreground hover:bg-secondary transition-colors"
-              aria-label="Toggle theme"
+              aria-label={t('a11y.toggleTheme')}
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -98,7 +98,7 @@ export default function Navbar() {
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-full bg-secondary/50 text-foreground hover:bg-secondary transition-colors"
-              aria-label="Toggle menu"
+              aria-label={t('a11y.toggleMenu')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
             >

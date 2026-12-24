@@ -133,7 +133,7 @@ export default function Contact() {
                     required
                     autoComplete="name"
                     className={inputClasses}
-                    placeholder="Faisal Sakoko"
+                    placeholder={t('contact.placeholders.name')}
                   />
                 </div>
                 <div>
@@ -149,7 +149,7 @@ export default function Contact() {
                     required
                     autoComplete="email"
                     className={inputClasses}
-                    placeholder="faisal@example.com"
+                    placeholder={t('contact.placeholders.email')}
                   />
                 </div>
               </div>
@@ -166,7 +166,7 @@ export default function Contact() {
                   required
                   rows={5}
                   className={`${inputClasses} resize-none`}
-                  placeholder="Tell me about your project..."
+                  placeholder={t('contact.placeholders.message')}
                 />
               </div>
 
