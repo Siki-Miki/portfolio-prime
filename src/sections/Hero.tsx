@@ -57,7 +57,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-28"
     >
       {/* Particle Canvas */}
       <canvas
@@ -74,8 +74,8 @@ export default function Hero() {
       <div
         className="absolute inset-0 opacity-[0.03] z-0"
         style={{
-          backgroundImage: `linear-gradient(rgba(217,119,6,0.3) 1px, transparent 1px),
-                            linear-gradient(90deg, rgba(217,119,6,0.3) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(hsl(var(--brand) / 0.08) 1px, transparent 1px),
+                            linear-gradient(90deg, hsl(var(--brand) / 0.08) 1px, transparent 1px)`,
           backgroundSize: '60px 60px',
         }}
       />
@@ -83,7 +83,7 @@ export default function Hero() {
       {/* Content */}
       <div className="relative z-10 text-center section-padding max-w-5xl mx-auto">
         <div className="mb-6">
-          <span className="inline-block px-4 py-2 rounded-full bg-[#1D4ED8]/10 border border-[#1D4ED8]/20 text-[#1D4ED8] text-sm font-mono">
+          <span className="inline-block px-4 py-2 rounded-full bg-brand/10 border border-brand/20 text-brand text-sm font-mono">
             {t('hero.greeting')}
           </span>
         </div>
@@ -93,7 +93,7 @@ export default function Hero() {
           className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight mb-4"
         >
           <span className="text-foreground">{prefersReducedMotion ? fullName : typedName}</span>
-          <span className="inline-block w-[3px] h-[0.8em] bg-[#1D4ED8] ml-2 animate-pulse align-middle" />
+          <span className="inline-block w-[3px] h-[0.8em] bg-brand ms-2 animate-pulse align-middle" aria-hidden="true" />
         </h1>
 
         <p
@@ -105,7 +105,7 @@ export default function Hero() {
 
         <p
           className={`text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed ${
-            isRTL ? 'text-center' : 'text-left sm:text-center'
+            isRTL ? 'text-center' : 'text-start sm:text-center'
           }`}
         >
           {t('hero.description')}
@@ -114,7 +114,7 @@ export default function Hero() {
         <div ref={ctaRef} className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <button
             onClick={handleScrollDown}
-            className="group px-8 py-4 bg-[#1D4ED8] text-white font-semibold rounded-full hover:bg-[#3B82F6] transition-all duration-300 hover:shadow-lg hover:shadow-[#3B82F6]/25 hover:-translate-y-0.5"
+            className="group px-8 py-4 bg-brand-solid text-white font-semibold rounded-full hover:bg-brand-solid-hover transition-all duration-300 hover:shadow-lg hover:shadow-brand/25 hover:-translate-y-0.5"
           >
             {t('hero.cta')}
           </button>
@@ -125,7 +125,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-[#000] hover:bg-secondary transition-all"
+              className="w-11 h-11 p-3 inline-flex items-center justify-center rounded-full bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary transition-all"
             >
               <Github className="w-5 h-5" />
             </a>
@@ -134,7 +134,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-[#1D4ED8] hover:bg-secondary transition-all"
+              className="w-11 h-11 p-3 inline-flex items-center justify-center rounded-full bg-secondary/50 text-muted-foreground hover:text-brand hover:bg-secondary transition-all"
             >
               <Linkedin className="w-5 h-5" />
             </a>
@@ -143,7 +143,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X"
-              className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-[#000] hover:bg-secondary transition-all"
+              className="w-11 h-11 p-3 inline-flex items-center justify-center rounded-full bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary transition-all"
             >
               <Twitter className="w-5 h-5" />
             </a>
@@ -154,15 +154,15 @@ export default function Hero() {
       {/* Scroll indicator */}
       <button
         onClick={handleScrollDown}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-muted-foreground hover:text-[#1D4ED8] transition-colors group"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 p-2 text-muted-foreground hover:text-brand transition-colors group [@media(max-height:560px)]:hidden"
       >
         <span className="text-xs uppercase tracking-widest">{t('hero.scroll')}</span>
         <ArrowDown className="w-4 h-4 animate-bounce" />
       </button>
 
       {/* Decorative corner elements */}
-      <div className="absolute top-20 left-8 w-20 h-20 border-l-2 border-t-2 border-[#1D4ED8]/20 z-0 hidden lg:block" />
-      <div className="absolute bottom-20 right-8 w-20 h-20 border-r-2 border-b-2 border-[#1D4ED8]/20 z-0 hidden lg:block" />
+      <div className="absolute top-20 start-8 w-20 h-20 border-s-2 border-t-2 border-brand/20 z-0 hidden lg:block" />
+      <div className="absolute bottom-20 end-8 w-20 h-20 border-e-2 border-b-2 border-brand/20 z-0 hidden lg:block" />
     </section>
   );
 }
