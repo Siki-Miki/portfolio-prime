@@ -69,6 +69,9 @@
 
 ```text
 portfolio-prime/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml             # GitHub Actions: build + deploy to Pages
 ├── public/                        # Static assets
 │   ├── logo.webp                  # Favicon + header logo
 │   └── project-{1..4}.webp        # Project card images
@@ -141,7 +144,6 @@ pnpm dev                    # → http://localhost:3000
 | `pnpm typecheck` | TypeScript check only (`tsc -b --noEmit`) |
 | `pnpm lint` | ESLint across the whole project |
 | `pnpm preview` | Serve the production build locally |
-| `pnpm deploy` | Build, then publish `dist/` to GitHub Pages via `gh-pages` |
 
 ### Internationalization (i18n)
 
@@ -174,7 +176,10 @@ pnpm dev                    # → http://localhost:3000
 ### Deployment
 
 - The build targets a **GitHub Pages project site**: `base: '/portfolio-prime/'` in `vite.config.ts`.
-- One command: `pnpm deploy` — it builds via `predeploy`, then publishes with `gh-pages -d dist`.
+- Every push to `main` (or a manual run) triggers `.github/workflows/deploy.yml`, which installs dependencies with pnpm, runs `pnpm build`, and deploys `dist/` to GitHub Pages using the official Pages actions.
+- One-time GitHub setup:
+  1. **Settings → Pages → Build and deployment → Source:** select **GitHub Actions**.
+  2. **Settings → Secrets and variables → Actions:** add `VITE_WEB3FORMS_ACCESS_KEY` (required for the contact form).
 - Deploying to a *user* site instead (`<user>.github.io` repo)? Change `base` to `'/'`.
 
 ### Author
@@ -238,6 +243,9 @@ Copyright © 2026 SikiMiki.
 
 ```text
 portfolio-prime/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml             # GitHub Actions: بناء ونشر إلى Pages
 ├── public/                        # الأصول الثابتة
 │   ├── logo.webp                  # أيقونة الموقع + شعار الهيدر
 │   └── project-{1..4}.webp        # صور بطاقات المشاريع
@@ -310,7 +318,6 @@ pnpm dev                    # → http://localhost:3000
 | `pnpm typecheck` | فحص TypeScript فقط (`tsc -b --noEmit`) |
 | `pnpm lint` | ESLint على المشروع كاملاً |
 | `pnpm preview` | معاينة نسخة الإنتاج محلياً |
-| `pnpm deploy` | بناء ثم نشر `dist/` إلى GitHub Pages عبر `gh-pages` |
 
 ### الترجمة (i18n)
 
@@ -342,8 +349,11 @@ pnpm dev                    # → http://localhost:3000
 
 ### النشر
 
-- البناء يستهدف **موقع مشروع على GitHub Pages**:‏ `base: '/portfolio-prime/'` في `vite.config.ts`.
-- أمر واحد: `pnpm deploy` — يبني عبر `predeploy` ثم ينشر بـ `gh-pages -d dist`.
+- البناء يستهدف **موقع مشروع على GitHub Pages**: `base: '/portfolio-prime/'` في `vite.config.ts`.
+- كل push إلى `main` (أو تشغيل يدوي للـ workflow) يشغّل `.github/workflows/deploy.yml` الذي يثبّت الحزم عبر pnpm، ينفّذ `pnpm build`، ثم ينشر `dist/` على GitHub Pages باستخدام إجراءات Pages الرسمية.
+- إعداد لمرة واحدة على GitHub:
+  1. **Settings → Pages → Build and deployment → Source:** اختر **GitHub Actions**.
+  2. **Settings → Secrets and variables → Actions:** أضف `VITE_WEB3FORMS_ACCESS_KEY` (مطلوب لنموذج التواصل).
 - للنشر على *موقع مستخدم* بدلاً من ذلك (مستودع `<user>.github.io`)؟ غيّر `base` إلى `'/'`.
 
 ### التواصل
