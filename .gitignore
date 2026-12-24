@@ -27,3 +27,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Local planning and agent protocol notes
+plan.md
+agent.md
