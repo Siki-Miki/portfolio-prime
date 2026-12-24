@@ -1,39 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
+    color-scheme: light;
     --background: 30 6% 97%;
     --foreground: 20 14% 10%;
-    --card: 30 6% 97%;
+    --card: 0 0% 100%;
     --card-foreground: 20 14% 10%;
-    --popover: 30 6% 97%;
+    --popover: 0 0% 100%;
     --popover-foreground: 20 14% 10%;
     --primary: 20 14% 10%;
     --primary-foreground: 30 6% 97%;
     --secondary: 30 5% 90%;
     --secondary-foreground: 20 14% 10%;
     --muted: 30 5% 90%;
-    --muted-foreground: 20 5% 45%;
-    --accent: 32 95% 44%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
+    --muted-foreground: 20 6% 40%;
+    --brand: 224 76% 48%;
+    --brand-solid: 224 76% 48%;
+    --brand-solid-hover: 226 71% 40%;
+    --success: 142 72% 29%;
+    --destructive: 0 74% 42%;
     --destructive-foreground: 0 0% 98%;
-    --border: 30 5% 85%;
-    --input: 30 5% 85%;
-    --ring: 32 95% 44%;
+    --border: 30 6% 80%;
+    --input: 215 16% 47%;
+    --ring: 224 76% 48%;
     --radius: 0.625rem;
   }
 
   .dark {
+    color-scheme: dark;
     --background: 240 6% 6%;
     --foreground: 220 9% 93%;
-    --card: 240 6% 6%;
+    --card: 240 6% 9%;
     --card-foreground: 220 9% 93%;
-    --popover: 240 6% 6%;
+    --popover: 240 6% 9%;
     --popover-foreground: 220 9% 93%;
     --primary: 220 9% 93%;
     --primary-foreground: 240 6% 6%;
@@ -41,13 +43,15 @@
     --secondary-foreground: 220 9% 93%;
     --muted: 240 4% 16%;
     --muted-foreground: 220 5% 65%;
-    --accent: 32 95% 44%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62.8% 30.6%;
+    --brand: 213 94% 68%;
+    --brand-solid: 224 76% 48%;
+    --brand-solid-hover: 226 71% 40%;
+    --success: 142 69% 58%;
+    --destructive: 0 91% 71%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 4% 20%;
-    --input: 240 4% 20%;
-    --ring: 32 95% 44%;
+    --border: 240 4% 22%;
+    --input: 215 16% 55%;
+    --ring: 213 94% 68%;
   }
 }
 
@@ -56,8 +60,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
+    @apply bg-background text-foreground font-sans;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
   html {
@@ -70,25 +73,16 @@
 
 @layer components {
   .glass {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10;
-  }
-  .glass-dark {
-    @apply bg-black/20 backdrop-blur-xl border border-white/5;
-  }
-  .text-gradient {
-    background: linear-gradient(135deg, #1D4ED8 0%, #3B83F6 50%, #60A5FA 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    @apply bg-card/90 backdrop-blur-xl border border-border shadow-[0_24px_60px_-32px_hsl(var(--foreground)/0.35)] dark:bg-secondary/25 dark:border-border/80 dark:shadow-none;
   }
   .hero-gradient-text {
-    background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 50%, #2563EB 100%);
+    background: linear-gradient(135deg, hsl(var(--brand-solid-hover)) 0%, hsl(var(--brand)) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
   .dark .hero-gradient-text {
-    background: linear-gradient(135deg, #93C5FD 0%, #60A5FA 50%, #3B82F6 100%);
+    background: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand) / 0.86) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -98,10 +92,15 @@
   }
 }
 
-@layer utilities {
-  .font-mono {
-    font-family: 'JetBrains Mono', monospace;
-  }
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+[dir="rtl"] .tracking-tight,
+[dir="rtl"] .tracking-wider,
+[dir="rtl"] .tracking-widest {
+  letter-spacing: 0;
 }
 
 /* Custom scrollbar */
@@ -121,7 +120,7 @@
 
 /* Selection */
 ::selection {
-  background: hsl(32 95% 44% / 0.3);
+  background: hsl(var(--brand) / 0.3);
   color: inherit;
 }
 
