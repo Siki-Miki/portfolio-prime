@@ -50,7 +50,7 @@ export default function Hero() {
   });
 
   const handleScrollDown = () => {
-    const el = document.querySelector('#about');
+    const el = document.querySelector('#projects');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
