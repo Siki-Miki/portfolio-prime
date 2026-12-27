@@ -54,10 +54,17 @@ export default function Hero() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleContact = () => {
+    const el = document.querySelector('#contact');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const skills = ['React', 'TypeScript', 'Tailwind CSS', 'GSAP', 'i18n / RTL', 'Capacitor'];
+
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-28 [@media(max-height:600px)]:pt-[4.5rem] [@media(max-height:600px)]:pb-0"
+      className="relative min-h-[92svh] flex items-center justify-center overflow-hidden pt-28 pb-20 [@media(max-height:600px)]:pt-[4.5rem] [@media(max-height:600px)]:pb-0"
     >
       {/* Particle Canvas */}
       <canvas
@@ -82,9 +89,16 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 text-center section-padding max-w-5xl mx-auto">
-        <div className="mb-6 [@media(max-height:600px)]:mb-1">
+        <div className="mb-6 flex flex-wrap items-center justify-center gap-3 [@media(max-height:600px)]:mb-1">
           <span className="inline-block px-4 py-2 rounded-full bg-brand/10 border border-brand/20 text-brand text-sm font-mono">
             {t('hero.greeting')}
+          </span>
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-success/10 border border-success/25 text-success text-sm font-medium">
+            <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success" />
+            </span>
+            {t('hero.available')}
           </span>
         </div>
 
@@ -120,8 +134,15 @@ export default function Hero() {
           >
             {t('hero.cta')}
           </button>
+          <button
+            onClick={handleContact}
+            className="px-8 py-4 bg-card text-foreground font-semibold rounded-full border border-border transition-all duration-300 hover:border-brand/50 hover:text-brand hover:-translate-y-0.5"
+          >
+            {t('hero.ctaContact')}
+          </button>
+        </div>
 
-          <div className="flex items-center gap-3">
+        <div className="mt-6 flex items-center justify-center gap-3">
             <a
               href="https://github.com/Siki-Miki"
               target="_blank"
@@ -149,14 +170,24 @@ export default function Hero() {
             >
               <Twitter className="w-5 h-5" />
             </a>
-          </div>
         </div>
+
+        <ul className="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label={t('hero.skillsLabel')}>
+          {skills.map((skill) => (
+            <li
+              key={skill}
+              className="px-3 py-1.5 text-xs font-mono font-medium rounded-full bg-secondary/60 text-foreground/80 border border-border"
+            >
+              {skill}
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Scroll indicator */}
       <button
         onClick={handleScrollDown}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 p-2 text-muted-foreground hover:text-brand transition-colors group [@media(max-height:600px)]:hidden"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2 p-2 text-muted-foreground hover:text-brand transition-colors group [@media(max-height:600px)]:hidden"
       >
         <span className="text-xs uppercase tracking-widest">{t('hero.scroll')}</span>
         <ArrowDown className="w-4 h-4 animate-bounce" />
