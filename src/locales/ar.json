@@ -37,20 +37,20 @@
     "viewProject": "عرض المشروع",
     "projects": [
       {
-        "name": "Super Car Platform",
-        "description": "معرض سيارات مبني بـ JavaScript خام وHTML دلالي، بدون أي أطر عمل: تحميل سريع وحركات سلسة فقط.",
-        "tags": ["Vanilla JavaScript", "Semantic HTML5", "Custom CSS3 Architecture"],
+        "name": "HYPER DRIVE — معرض السيارات الخارقة",
+        "description": "ساحة تفاعلية بين سيارات JDM اليابانية والعضلات الأمريكية: تصفّح ست سيارات أسطورية — GT-R R34 وSupra MK4 وRX-7 FD وCharger R/T وShelby GT500 وChallenger Demon — واضغط أي سيارة لتدخل مواجهة مواصفات مباشرة تقارن القوة والمحرك والتسارع من 0 إلى 100 والسرعة القصوى ونظام الدفع. مبني بـJavaScript خام وHTML دلالي ومعمارية CSS مخصصة، مع ثيمين فاتح وداكن.",
+        "tags": ["Vanilla JavaScript", "Semantic HTML5", "Custom CSS3", "Interactive Comparison"],
         "live": "https://siki-miki.github.io/Supercars-Showcase/"
       },
       {
         "name": "FAISAL LABS",
-        "description": "عرض تفاعلي ثلاثي الأبعاد لمختبر مفاهيم في الأمن السيبراني والذكاء الاصطناعي، مبني باستخدام React وThree.js وTailwind CSS.",
-        "tags": ["React", "Tailwind CSS", "Three.js", "i18next"],
+        "description": "موقع شركة متعدد اللغات لمختبر أمن سيبراني مدعوم بالذكاء الاصطناعي — خدمات ومشاريع مميزة وفريق وآراء عملاء وأسئلة شائعة وتواصل، بالعربية (RTL) والإنجليزية والروسية واليابانية. مبني بـReact 19 وTypeScript وTailwind CSS، مع خلفية جسيمات تفاعلية وثيمين فاتح وداكن وحركات Framer Motion وكود مختبَر يُنشر عبر CI.",
+        "tags": ["React 19", "TypeScript", "Tailwind CSS", "i18next", "Framer Motion", "Vitest"],
         "live": "https://siki-miki.github.io/FAISAL-LABS/"
       },
       {
         "name": "A-BURGER",
-        "description": "صفحة هبوط تفاعلية مرتبطة بالتمرير لمشروع مطعم برجر. مبنية باستخدام GSAP وHTML5 Canvas لحركة سلسة إطاراً بإطار، وعرض واضح على الشاشات عالية الدقة، مع وضع فاتح وداكن.",
+        "description": "صفحة هبوط لبرغر فاخر تقودها حركة التمرير: تسلسل Canvas من 216 إطاراً يحرّك القسم الرئيسي أثناء التمرير، ثم قصة المطعم وقائمة من ستة أصناف مع الأسعار وتفاصيل التواصل. مبنية بـGSAP ScrollTrigger وعرض Canvas عالي الدقة، مع ثيمين فاتح وداكن.",
         "tags": ["HTML5", "CSS3", "JavaScript", "GSAP ScrollTrigger", "HTML5 Canvas"],
         "live": "https://siki-miki.github.io/A-BURGER/"
       },

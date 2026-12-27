@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="608" viewBox="0 0 1200 608" role="img" aria-labelledby="title desc">
+  <title id="title">Hyper Drive Supercars Showcase</title>
+  <desc id="desc">Two sports cars facing off, JDM versus American Muscle</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0714"/><stop offset="0.5" stop-color="#150a24"/><stop offset="1" stop-color="#1c0a10"/>
+    </linearGradient>
+    <linearGradient id="jdm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="muscle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="608" fill="url(#bg)"/>
+  <path d="M600 0 L520 608 L680 608 Z" fill="#ffffff" opacity="0.04"/>
+  <g stroke-linecap="round">
+    <path d="M60 470 H1140" stroke="#3f3f5a" stroke-width="4"/>
+    <path d="M120 510 H1080" stroke="#2a2a40" stroke-width="3" stroke-dasharray="46 30"/>
+  </g>
+  <g>
+    <path d="M70 440 C90 405 150 392 220 386 L300 330 C330 308 390 300 440 314 L520 386 C545 392 560 410 558 440 L540 452 H470 A58 58 0 0 0 354 452 H205 A58 58 0 0 0 90 452 H78 Z" fill="url(#jdm)"/>
+    <path d="M310 340 L350 322 H425 L485 380 H285 Z" fill="#0b0714" opacity="0.75"/>
+    <circle cx="147" cy="452" r="42" fill="#0b0714"/><circle cx="147" cy="452" r="20" fill="none" stroke="#38bdf8" stroke-width="7"/>
+    <circle cx="412" cy="452" r="42" fill="#0b0714"/><circle cx="412" cy="452" r="20" fill="none" stroke="#38bdf8" stroke-width="7"/>
+    <path d="M95 415 H170" stroke="#e0f2fe" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M1130 440 C1110 405 1050 392 980 386 L900 330 C870 308 810 300 760 314 L680 386 C655 392 640 410 642 440 L660 452 H730 A58 58 0 0 1 846 452 H995 A58 58 0 0 1 1110 452 H1122 Z" fill="url(#muscle)"/>
+    <path d="M890 340 L850 322 H775 L715 380 H915 Z" fill="#140709" opacity="0.75"/>
+    <circle cx="1053" cy="452" r="42" fill="#140709"/><circle cx="1053" cy="452" r="20" fill="none" stroke="#fb923c" stroke-width="7"/>
+    <circle cx="788" cy="452" r="42" fill="#140709"/><circle cx="788" cy="452" r="20" fill="none" stroke="#fb923c" stroke-width="7"/>
+    <path d="M1105 415 H1030" stroke="#ffedd5" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <circle cx="600" cy="300" r="58" fill="#0b0714" stroke="#facc15" stroke-width="5"/>
+  <text x="600" y="322" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="900" fill="#facc15">VS</text>
+  <text x="600" y="140" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="84" font-weight="900" letter-spacing="8" fill="#f8fafc">HYPER DRIVE</text>
+  <text x="300" y="205" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#38bdf8">JDM</text>
+  <text x="900" y="205" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#fb923c">MUSCLE</text>
+</svg>

@@ -37,20 +37,20 @@
     "viewProject": "プロジェクトを見る",
     "projects": [
       {
-        "name": "Super Car Platform",
-        "description": "バニラ JavaScript とセマンティックな HTML だけで作った車のショーケース。フレームワークを使わず、読み込みの速さと滑らかな動きにこだわっています。",
-        "tags": ["Vanilla JavaScript", "Semantic HTML5", "Custom CSS3 Architecture"],
+        "name": "HYPER DRIVE — スーパーカー・ショーケース",
+        "description": "JDMとアメリカン・マッスルが対決するインタラクティブなアリーナ。GT-R R34、Supra MK4、RX-7 FD、Charger R/T、Shelby GT500、Challenger Demonの伝説の6台を眺め、車をクリックすると出力・エンジン・0–100 km/h加速・最高速度・駆動方式を比べるスペックバトルに送り込めます。バニラJavaScript、セマンティックHTML、カスタムCSSアーキテクチャで構築し、ライト／ダークテーマに対応。",
+        "tags": ["Vanilla JavaScript", "Semantic HTML5", "Custom CSS3", "Interactive Comparison"],
         "live": "https://siki-miki.github.io/Supercars-Showcase/"
       },
       {
         "name": "FAISAL LABS",
-        "description": "サイバーセキュリティと AI のコンセプトラボを紹介する、インタラクティブな 3D ショーケース。React、Three.js、Tailwind CSS で制作しました。",
-        "tags": ["React", "Tailwind CSS", "Three.js", "i18next"],
+        "description": "AI駆動のサイバーセキュリティ研究所の多言語コーポレートサイト。サービス、注目プロジェクト、チーム、お客様の声、FAQ、お問い合わせをアラビア語（RTL）、英語、ロシア語、日本語で提供。React 19、TypeScript、Tailwind CSSで構築し、インタラクティブな粒子キャンバス、ライト／ダークテーマ、Framer Motionアニメーション、テスト済みでCIデプロイされるコードベースを備えています。",
+        "tags": ["React 19", "TypeScript", "Tailwind CSS", "i18next", "Framer Motion", "Vitest"],
         "live": "https://siki-miki.github.io/FAISAL-LABS/"
       },
       {
         "name": "A-BURGER",
-        "description": "スクロールに連動して動く、バーガー店のコンセプト用ランディングページ。GSAP と HTML5 Canvas を使い、滑らかなフレーム単位のアニメーション、高解像度ディスプレイでも鮮明な描画、ライト／ダークテーマに対応しています。",
+        "description": "スクロールで動くグルメバーガーのランディングページ。216フレームのCanvasシーケンスがスクロールに合わせてヒーローをアニメーションし、その後にレストランのストーリー、価格付き6品のメニュー、連絡先が続きます。GSAP ScrollTriggerと高DPI Canvasレンダリングで構築し、ライト／ダークテーマに対応。",
         "tags": ["HTML5", "CSS3", "JavaScript", "GSAP ScrollTrigger", "HTML5 Canvas"],
         "live": "https://siki-miki.github.io/A-BURGER/"
       },

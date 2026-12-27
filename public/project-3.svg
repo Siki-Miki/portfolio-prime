@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="608" viewBox="0 0 1200 608" role="img" aria-labelledby="title desc">
+  <title id="title">A-Burger</title>
+  <desc id="desc">A layered gourmet burger illustration</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c0f05"/><stop offset="0.55" stop-color="#2a1508"/><stop offset="1" stop-color="#170b04"/>
+    </linearGradient>
+    <linearGradient id="bun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.52">
+      <stop offset="0" stop-color="#ea580c" stop-opacity="0.38"/><stop offset="1" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="608" fill="url(#bg)"/>
+  <rect width="1200" height="608" fill="url(#glow)"/>
+  <g transform="translate(600 268)">
+    <path d="M-255 18 C-255 -105 -140 -168 0 -168 C140 -168 255 -105 255 18 Z" fill="url(#bun)"/>
+    <g fill="#fef3c7">
+      <ellipse cx="-130" cy="-96" rx="17" ry="8" transform="rotate(-24 -130 -96)"/>
+      <ellipse cx="-35" cy="-128" rx="17" ry="8" transform="rotate(14 -35 -128)"/>
+      <ellipse cx="70" cy="-112" rx="17" ry="8" transform="rotate(-12 70 -112)"/>
+      <ellipse cx="150" cy="-70" rx="17" ry="8" transform="rotate(28 150 -70)"/>
+      <ellipse cx="-185" cy="-48" rx="15" ry="7" transform="rotate(18 -185 -48)"/>
+    </g>
+    <path d="M-272 34 q34 -26 68 0 q34 26 68 0 q34 -26 68 0 q34 26 68 0 q34 -26 68 0 q34 26 68 0 q34 -26 68 0 q34 26 68 0 v22 h-544 Z" fill="#65a30d"/>
+    <path d="M-258 78 h516 l-58 44 h-400 Z" fill="#f59e0b"/>
+    <rect x="-262" y="116" width="524" height="52" rx="26" fill="#7c2d12"/>
+    <path d="M-255 182 h510 c0 52 -58 82 -128 82 h-254 c-70 0 -128 -30 -128 -82 Z" fill="url(#bun)"/>
+  </g>
+  <text x="600" y="568" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="70" font-weight="900" letter-spacing="10" fill="#fff7ed">A-BURGER</text>
+</svg>
