@@ -123,7 +123,7 @@ export default function Hero() {
 
           <div className="flex items-center gap-3">
             <a
-              href="https://github.com/SikiMiki"
+              href="https://github.com/Siki-Miki"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"

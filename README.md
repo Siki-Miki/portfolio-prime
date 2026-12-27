@@ -184,7 +184,7 @@ pnpm dev                    # → http://localhost:3000
 
 ### Author
 
-[![GitHub](https://img.shields.io/badge/GitHub-SikiMiki-181717?style=flat-square&logo=github)](https://github.com/SikiMiki)
+[![GitHub](https://img.shields.io/badge/GitHub-Siki--Miki-181717?style=flat-square&logo=github)](https://github.com/Siki-Miki)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ali-abboud-228578409/)
 [![X](https://img.shields.io/badge/X-black?style=flat-square&logo=x&logoColor=white)](https://x.com/alicoo_abboud)
 
@@ -358,7 +358,7 @@ pnpm dev                    # → http://localhost:3000
 
 ### التواصل
 
-[![GitHub](https://img.shields.io/badge/GitHub-SikiMiki-181717?style=flat-square&logo=github)](https://github.com/SikiMiki)
+[![GitHub](https://img.shields.io/badge/GitHub-Siki--Miki-181717?style=flat-square&logo=github)](https://github.com/Siki-Miki)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ali-abboud-228578409/)
 [![X](https://img.shields.io/badge/X-black?style=flat-square&logo=x&logoColor=white)](https://x.com/alicoo_abboud)
 
