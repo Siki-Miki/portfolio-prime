@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="608" viewBox="0 0 1200 608" role="img" aria-labelledby="title desc">
+  <title id="title">Faisal Labs</title>
+  <desc id="desc">A shield surrounded by a network of connected nodes</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04121f"/><stop offset="0.55" stop-color="#06202e"/><stop offset="1" stop-color="#03131c"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#0891b2" stop-opacity="0.4"/><stop offset="1" stop-color="#0891b2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="608" fill="url(#bg)"/>
+  <rect width="1200" height="608" fill="url(#glow)"/>
+  <g stroke="#155e75" stroke-width="2" opacity="0.8">
+    <path d="M180 140 L380 230 L600 150 L830 240 L1030 130"/>
+    <path d="M150 430 L390 360 L600 450 L820 355 L1050 440"/>
+    <path d="M380 230 L390 360 M830 240 L820 355 M600 150 L600 450"/>
+  </g>
+  <g fill="#67e8f9">
+    <circle cx="180" cy="140" r="9"/><circle cx="380" cy="230" r="7"/><circle cx="600" cy="150" r="8"/>
+    <circle cx="830" cy="240" r="7"/><circle cx="1030" cy="130" r="9"/><circle cx="150" cy="430" r="8"/>
+    <circle cx="390" cy="360" r="7"/><circle cx="600" cy="450" r="8"/><circle cx="820" cy="355" r="7"/>
+    <circle cx="1050" cy="440" r="8"/>
+  </g>
+  <g transform="translate(600 285)">
+    <path d="M0 -150 L118 -104 V28 C118 104 66 152 0 182 C-66 152 -118 104 -118 28 V-104 Z" fill="url(#shield)"/>
+    <path d="M0 -124 L92 -88 V26 C92 86 52 124 0 150 C-52 124 -92 86 -92 26 V-88 Z" fill="#04121f" opacity="0.88"/>
+    <path d="M-46 2 L-14 36 L52 -42" fill="none" stroke="#67e8f9" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="600" y="540" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="900" letter-spacing="10" fill="#f0f9ff">FAISAL LABS</text>
+  <text x="600" y="582" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="8" fill="#67e8f9">AI · CYBERSECURITY</text>
+</svg>

@@ -7,9 +7,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const projectImages = [
-  '/project-1.webp',
-  '/project-2.webp',
-  '/project-3.webp',
+  '/project-1.svg',
+  '/project-2.svg',
+  '/project-3.svg',
   '/project-4.svg',
 ];
 
