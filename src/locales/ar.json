@@ -55,9 +55,10 @@
         "live": "https://siki-miki.github.io/A-BURGER/"
       },
       {
-        "name": "قريباً",
-        "description": "مشروع جديد قيد التنفيذ. ترقّبوه قريباً.",
-        "tags": []
+        "name": "متتبع الجيم والوزن",
+        "description": "تطبيق PWA وأندرويد يعمل دون اتصال لتسجيل التمارين ووزن الجسم، مع رسوم بيانية للتقدم وتتبع أقصى وزن تقديري لمرة واحدة ونسخ احتياطي بصيغة JSON، وكل البيانات محفوظة محلياً على الجهاز.",
+        "tags": ["JavaScript", "PWA", "Capacitor", "Chart.js", "Android"],
+        "live": "https://github.com/Siki-Miki/gym-weight-tracker"
       }
     ]
   },
