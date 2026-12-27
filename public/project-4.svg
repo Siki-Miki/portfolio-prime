@@ -22,7 +22,7 @@
     <path d="M0 152H1200M0 304H1200M0 456H1200"/>
     <path d="M300 0V608M600 0V608M900 0V608"/>
   </g>
-  <g transform="translate(600 218)" fill="none" stroke="url(#accent)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(600 218)" fill="none" stroke="#38bdf8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
     <path d="M-190 0H190"/>
     <path d="M-150 -72V72M-205 -42V42M150 -72V72M205 -42V42"/>
   </g>

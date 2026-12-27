@@ -37,20 +37,20 @@
     "viewProject": "Смотреть проект",
     "projects": [
       {
-        "name": "Super Car Platform",
-        "description": "Витрина автомобилей на чистом JavaScript и семантическом HTML — без фреймворков: быстрая загрузка и плавные анимации.",
-        "tags": ["Vanilla JavaScript", "Semantic HTML5", "Custom CSS3 Architecture"],
+        "name": "HYPER DRIVE — Витрина суперкаров",
+        "description": "Интерактивная арена JDM против американских маслкаров: шесть легендарных машин — GT-R R34, Supra MK4, RX-7 FD, Charger R/T, Shelby GT500 и Challenger Demon. Нажмите на любую машину, чтобы отправить её в очную битву характеристик: мощность, двигатель, разгон 0–100 км/ч, максимальная скорость и привод. Сделано на чистом JavaScript, семантическом HTML и собственной архитектуре CSS, со светлой и тёмной темами.",
+        "tags": ["Vanilla JavaScript", "Semantic HTML5", "Custom CSS3", "Interactive Comparison"],
         "live": "https://siki-miki.github.io/Supercars-Showcase/"
       },
       {
         "name": "FAISAL LABS",
-        "description": "Интерактивная 3D-витрина концепта лаборатории в области кибербезопасности и ИИ, построенная на React, Three.js и Tailwind CSS.",
-        "tags": ["React", "Tailwind CSS", "Three.js", "i18next"],
+        "description": "Многоязычный корпоративный сайт лаборатории кибербезопасности на базе ИИ — услуги, избранные проекты, команда, отзывы, FAQ и контакты на арабском (RTL), английском, русском и японском. Построен на React 19, TypeScript и Tailwind CSS, с интерактивным фоном из частиц, светлой и тёмной темами, анимациями Framer Motion и протестированным кодом, развёртываемым через CI.",
+        "tags": ["React 19", "TypeScript", "Tailwind CSS", "i18next", "Framer Motion", "Vitest"],
         "live": "https://siki-miki.github.io/FAISAL-LABS/"
       },
       {
         "name": "A-BURGER",
-        "description": "Интерактивный лендинг для концепта бургерной, анимация которого привязана к прокрутке. Собран на GSAP и HTML5 Canvas: плавная покадровая анимация, чёткая картинка на HiDPI-экранах, светлая и тёмная темы.",
+        "description": "Лендинг гурме-бургеров, управляемый прокруткой: последовательность Canvas из 216 кадров анимирует главный экран при прокрутке, далее — история ресторана, меню из шести позиций с ценами и контакты. Сделано на GSAP ScrollTrigger и Canvas с рендерингом для экранов высокой плотности, со светлой и тёмной темами.",
         "tags": ["HTML5", "CSS3", "JavaScript", "GSAP ScrollTrigger", "HTML5 Canvas"],
         "live": "https://siki-miki.github.io/A-BURGER/"
       },

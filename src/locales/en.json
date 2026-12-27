@@ -37,20 +37,20 @@
     "viewProject": "View Project",
     "projects": [
       {
-        "name": "Super Car Platform",
-        "description": "A car showcase built with vanilla JavaScript and semantic HTML — no frameworks, just fast load times and smooth animations.",
-        "tags": ["Vanilla JavaScript", "Semantic HTML5", "Custom CSS3 Architecture"],
+        "name": "HYPER DRIVE — Supercars Showcase",
+        "description": "An interactive JDM vs American Muscle arena: browse six legendary cars — GT-R R34, Supra MK4, RX-7 FD, Charger R/T, Shelby GT500 and Challenger Demon — then click any car to send it into a head-to-head spec battle comparing power, engine, 0–100 km/h, top speed and drivetrain. Built with vanilla JavaScript, semantic HTML and a custom CSS architecture, with light and dark themes.",
+        "tags": ["Vanilla JavaScript", "Semantic HTML5", "Custom CSS3", "Interactive Comparison"],
         "live": "https://siki-miki.github.io/Supercars-Showcase/"
       },
       {
         "name": "FAISAL LABS",
-        "description": "An interactive 3D showcase for a cybersecurity and AI concept lab, built with React, Three.js, and Tailwind CSS.",
-        "tags": ["React", "Tailwind CSS", "Three.js", "i18next"],
+        "description": "A multilingual company site for an AI-driven cybersecurity lab — services, featured projects, team, testimonials, FAQ and contact in Arabic (RTL), English, Russian and Japanese. Built with React 19, TypeScript and Tailwind CSS, with an interactive particle canvas, light and dark themes, Framer Motion animations, and a tested codebase deployed through CI.",
+        "tags": ["React 19", "TypeScript", "Tailwind CSS", "i18next", "Framer Motion", "Vitest"],
         "live": "https://siki-miki.github.io/FAISAL-LABS/"
       },
       {
         "name": "A-BURGER",
-        "description": "An interactive, scroll-driven landing page for a burger restaurant concept. Built with GSAP and HTML5 Canvas for smooth frame-by-frame animation, crisp high-DPI rendering, and light/dark themes.",
+        "description": "A scroll-driven gourmet burger landing page: a 216-frame Canvas sequence animates the hero as you scroll, followed by the restaurant story, a six-item menu with prices, and contact details. Built with GSAP ScrollTrigger and high-DPI Canvas rendering, with light and dark themes.",
         "tags": ["HTML5", "CSS3", "JavaScript", "GSAP ScrollTrigger", "HTML5 Canvas"],
         "live": "https://siki-miki.github.io/A-BURGER/"
       },
