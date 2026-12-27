@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="608" viewBox="0 0 1200 608" role="img" aria-labelledby="title desc">
+  <title id="title">Gym and Weight Tracker</title>
+  <desc id="desc">Dark dashboard illustration with a dumbbell and a rising progress chart</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b14"/>
+      <stop offset="0.55" stop-color="#0d1626"/>
+      <stop offset="1" stop-color="#07131c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#2563eb" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="608" fill="url(#bg)"/>
+  <rect width="1200" height="608" fill="url(#glow)"/>
+  <g fill="none" stroke="#1e3a5f" stroke-width="1" opacity="0.55">
+    <path d="M0 152H1200M0 304H1200M0 456H1200"/>
+    <path d="M300 0V608M600 0V608M900 0V608"/>
+  </g>
+  <g transform="translate(600 218)" fill="none" stroke="url(#accent)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-190 0H190"/>
+    <path d="M-150 -72V72M-205 -42V42M150 -72V72M205 -42V42"/>
+  </g>
+  <text x="600" y="392" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="6" fill="url(#accent)">GYM TRACKER</text>
+  <g font-family="Inter, Arial, sans-serif" font-size="25" font-weight="600" fill="#cbd5e1" text-anchor="middle">
+    <rect x="252" y="440" width="190" height="56" rx="28" fill="#2563eb"/>
+    <text x="347" y="477" fill="#ffffff">Workouts</text>
+    <rect x="466" y="440" width="150" height="56" rx="28" fill="#16233a" stroke="#2b4166"/>
+    <text x="541" y="477">Weight</text>
+    <rect x="640" y="440" width="170" height="56" rx="28" fill="#16233a" stroke="#2b4166"/>
+    <text x="725" y="477">Progress</text>
+    <rect x="834" y="440" width="150" height="56" rx="28" fill="#16233a" stroke="#2b4166"/>
+    <text x="909" y="477">Backup</text>
+  </g>
+  <polyline points="250,560 430,535 590,545 760,505 950,470" fill="none" stroke="#22d3ee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <g fill="#22d3ee">
+    <circle cx="250" cy="560" r="8"/><circle cx="430" cy="535" r="8"/><circle cx="590" cy="545" r="8"/><circle cx="760" cy="505" r="8"/><circle cx="950" cy="470" r="8"/>
+  </g>
+</svg>

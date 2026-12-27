@@ -10,7 +10,7 @@ const projectImages = [
   '/project-1.webp',
   '/project-2.webp',
   '/project-3.webp',
-  '/project-4.webp',
+  '/project-4.svg',
 ];
 
 export default function Projects() {

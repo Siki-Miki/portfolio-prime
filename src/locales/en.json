@@ -55,9 +55,10 @@
         "live": "https://siki-miki.github.io/A-BURGER/"
       },
       {
-        "name": "Coming Soon",
-        "description": "A new project is in progress. Check back soon.",
-        "tags": []
+        "name": "Gym & Weight Tracker",
+        "description": "An offline-first PWA and Android app for logging workouts and body weight, with progress charts, estimated 1RM tracking, and JSON backup — all stored locally on the device.",
+        "tags": ["JavaScript", "PWA", "Capacitor", "Chart.js", "Android"],
+        "live": "https://github.com/Siki-Miki/gym-weight-tracker"
       }
     ]
   },

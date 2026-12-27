@@ -55,9 +55,10 @@
         "live": "https://siki-miki.github.io/A-BURGER/"
       },
       {
-        "name": "Скоро",
-        "description": "Новый проект в работе. Заходите позже.",
-        "tags": []
+        "name": "Трекер тренировок и веса",
+        "description": "Офлайн-PWA и Android-приложение для учёта тренировок и веса тела с графиками прогресса, оценкой одноповторного максимума и резервными копиями в JSON — все данные хранятся локально на устройстве.",
+        "tags": ["JavaScript", "PWA", "Capacitor", "Chart.js", "Android"],
+        "live": "https://github.com/Siki-Miki/gym-weight-tracker"
       }
     ]
   },

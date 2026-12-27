@@ -55,9 +55,10 @@
         "live": "https://siki-miki.github.io/A-BURGER/"
       },
       {
-        "name": "近日公開",
-        "description": "新しいプロジェクトを準備中です。もうすぐ公開します。",
-        "tags": []
+        "name": "ジム＆体重トラッカー",
+        "description": "ワークアウトと体重を記録できるオフライン対応のPWA／Androidアプリ。進捗グラフ、推定1RMの追跡、JSONバックアップを備え、データはすべて端末内に保存されます。",
+        "tags": ["JavaScript", "PWA", "Capacitor", "Chart.js", "Android"],
+        "live": "https://github.com/Siki-Miki/gym-weight-tracker"
       }
     ]
   },
