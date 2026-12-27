@@ -203,7 +203,7 @@ export default function Contact() {
             </p>
             <div className="flex items-center justify-center gap-4">
               <a
-                href="https://github.com/SikiMiki"
+                href="https://github.com/Siki-Miki"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
