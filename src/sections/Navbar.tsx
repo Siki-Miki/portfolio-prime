@@ -85,7 +85,7 @@ export default function Navbar() {
             href="#"
             className="inline-flex min-h-10 items-center text-xl lg:text-2xl font-bold tracking-tight text-foreground hover:text-brand transition-colors"
           >
-            &lt;Dev/&gt;
+            Ali<span className="text-brand">.</span>
           </a>
 
           {/* Desktop Nav */}

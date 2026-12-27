@@ -56,7 +56,7 @@ export default function Projects() {
   }, []);
 
   return (
-    <section id="projects" ref={sectionRef} className="relative py-24 sm:py-32 lg:py-40">
+    <section id="projects" ref={sectionRef} className="relative py-20 sm:py-24 lg:py-28 scroll-mt-24">
       {/* Background decoration */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 start-0 w-72 h-72 bg-brand/5 rounded-full blur-3xl" />
@@ -67,7 +67,7 @@ export default function Projects() {
         <h2 className="projects-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground text-center mb-4">
           {t('projects.heading')}
         </h2>
-        <div className="w-24 h-1 rounded-full bg-gradient-to-r from-transparent via-brand to-transparent mx-auto mb-16" />
+        <div className="w-24 h-1 rounded-full bg-gradient-to-r from-transparent via-brand to-transparent mx-auto mb-12" />
 
         <div className="projects-grid grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {projects.map((project, index) => {
@@ -82,7 +82,7 @@ export default function Projects() {
               }`}
             >
               {/* Image */}
-              <div className="relative h-48 sm:h-56 overflow-hidden">
+              <div className="relative aspect-[1200/608] overflow-hidden">
                 <img
                   src={`${import.meta.env.BASE_URL}${image.replace(/^\//, '')}`}
                   alt={project.name}
@@ -100,9 +100,11 @@ export default function Projects() {
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute top-4 end-4 w-10 h-10 inline-flex items-center justify-center rounded-full bg-background/80 backdrop-blur-sm"
-                    aria-label={t('projects.viewProject')}>
-                    <ExternalLink className="w-4 h-4 text-brand" />
+                    className="absolute inset-0 z-10"
+                    aria-label={`${t('projects.viewProject')}: ${project.name}`}>
+                    <span className="absolute top-4 end-4 w-11 h-11 inline-flex items-center justify-center rounded-full bg-background/85 backdrop-blur-sm shadow-sm">
+                      <ExternalLink className="w-5 h-5 text-brand" />
+                    </span>
                   </a>
                 )}
               </div>

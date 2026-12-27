@@ -92,7 +92,7 @@ export default function Contact() {
     'w-full px-4 py-3 rounded-xl bg-background border border-input text-foreground placeholder:text-muted-foreground focus-visible:border-brand transition-all';
 
   return (
-    <section id="contact" ref={sectionRef} className="relative py-24 sm:py-32 lg:py-40">
+    <section id="contact" ref={sectionRef} className="relative py-20 sm:py-24 lg:py-28 scroll-mt-24">
       {/* Background decoration */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand/5 rounded-full blur-3xl" />

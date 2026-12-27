@@ -10,17 +10,15 @@
     "title": "Front-End Developer",
     "description": "I build fast, accessible web interfaces with clean code and close attention to detail. I care about how things work under the hood — and how they feel to use.",
     "cta": "View My Work",
-    "scroll": "Scroll Down"
+    "scroll": "Scroll Down",
+    "available": "Available for work",
+    "ctaContact": "Contact Me",
+    "skillsLabel": "Core skills"
   },
   "about": {
     "heading": "Behind the Code",
     "bio1": "I enjoy taking complex ideas and turning them into interfaces that feel simple. My approach combines careful engineering with creative problem-solving — and a lot of iteration.",
     "bio2": "Most of my work lives in the browser: React and TypeScript on the surface, clean, reusable components underneath. I care about load times, keyboard access, and code that's easy for the next developer to pick up.",
-    "stats": {
-      "years": "Years of Experience",
-      "projects": "Completed Projects",
-      "stars": "Hours Writing Code"
-    },
     "timeline": {
       "title1": "Started Coding",
       "desc1": "Wrote my first line of HTML and got hooked on making ideas come alive in the browser.",

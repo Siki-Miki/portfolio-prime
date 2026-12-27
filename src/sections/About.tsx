@@ -1,48 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Code2, Terminal, Braces, Hash } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
-
-function RollingNumber({ target, suffix = '' }: { target: number; suffix?: string }) {
-  const [display, setDisplay] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const hasAnimated = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const trigger = ScrollTrigger.create({
-      trigger: el,
-      start: 'top 85%',
-      onEnter: () => {
-        if (hasAnimated.current) return;
-        hasAnimated.current = true;
-        const obj = { val: 0 };
-        gsap.to(obj, {
-          val: target,
-          duration: 2,
-          ease: 'power2.out',
-          onUpdate: () => setDisplay(Math.round(obj.val)),
-        });
-      },
-    });
-
-    return () => trigger.kill();
-  }, [target]);
-
-  return (
-    <div ref={ref} className="font-mono text-3xl sm:text-4xl lg:text-5xl font-bold text-brand">
-      <span dir="ltr" className="inline-block">
-        {display}
-        {suffix}
-      </span>
-    </div>
-  );
-}
 
 const timelineData = [
   { icon: Code2, titleKey: 'about.timeline.title1', descKey: 'about.timeline.desc1' },
@@ -85,21 +47,6 @@ export default function About() {
         }
       );
 
-      // Animate stats
-      gsap.fromTo(
-        '.about-stat',
-        { y: 40, opacity: 0, scale: 0.9 },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: 'back.out(1.7)',
-          scrollTrigger: { trigger: '.about-stat', start: 'top 85%' },
-        }
-      );
-
       // Animate timeline items
       gsap.fromTo(
         '.timeline-item',
@@ -134,7 +81,7 @@ export default function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative py-24 sm:py-32 lg:py-40 overflow-hidden"
+      className="relative py-20 sm:py-24 lg:py-28 overflow-hidden scroll-mt-24"
     >
       {/* Background decoration */}
       <div className="absolute top-0 end-0 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-brand/10 blur-3xl pointer-events-none" />
@@ -148,7 +95,7 @@ export default function About() {
             </h2>
             <div className="h-1 w-24 rounded-full bg-gradient-to-r from-transparent via-brand to-transparent ms-0 mb-8" />
 
-            <div className="space-y-6 mb-12">
+            <div className="space-y-6">
               <p className="about-bio text-base sm:text-lg text-muted-foreground leading-relaxed">
                 {t('about.bio1')}
               </p>
@@ -157,21 +104,6 @@ export default function About() {
               </p>
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-1 min-[480px]:grid-cols-3 gap-3 sm:gap-6">
-              <div className="about-stat p-4 sm:p-6 rounded-2xl bg-card border border-border hover:border-brand/30 transition-colors">
-                <RollingNumber target={1} suffix="+" />
-                <p className="text-xs sm:text-sm text-muted-foreground mt-2">{t('about.stats.years')}</p>
-              </div>
-              <div className="about-stat p-4 sm:p-6 rounded-2xl bg-card border border-border hover:border-brand/30 transition-colors">
-                <RollingNumber target={5} />
-                <p className="text-xs sm:text-sm text-muted-foreground mt-2">{t('about.stats.projects')}</p>
-              </div>
-              <div className="about-stat p-4 sm:p-6 rounded-2xl bg-card border border-border hover:border-brand/30 transition-colors">
-                <RollingNumber target={1000} suffix="+" />
-                <p className="text-xs sm:text-sm text-muted-foreground mt-2">{t('about.stats.stars')}</p>
-              </div>
-            </div>
           </div>
 
           {/* Right - Timeline */}
